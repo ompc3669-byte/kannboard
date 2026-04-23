@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kanban SaaS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>⚡ TaskFlow</h2>
+    <nav>
+      <a href="#">📋 Board</a>
+      <a href="#">📊 Analytics</a>
+      <a href="#">⚙ Settings</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <h1>Kanban Dashboard</h1>
+      <div>
+        <button onclick="toggleDarkMode()">🌙</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="card">
+        <h3>Total Tasks</h3>
+        <p id="total"></p>
+      </div>
+      <div class="card">
+        <h3>In Progress</h3>
+        <p id="progressCount"></p>
+      </div>
+      <div class="card">
+        <h3>Completed</h3>
+        <p id="doneCount"></p>
+      </div>
+    </div>
+
+    <!-- BOARD -->
+    <div class="board">
+
+      <div class="column" id="todo">
+        <h2>To Do</h2>
+        <div class="task-list" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+        <button onclick="addTask('todo')">+ Add Task</button>
+      </div>
+
+      <div class="column" id="inprogress">
+        <h2>In Progress</h2>
+        <div class="task-list" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+      </div>
+
+      <div class="column" id="done">
+        <h2>Done</h2>
+        <div class="task-list" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
